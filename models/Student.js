@@ -1,19 +1,26 @@
 import mongoose from "mongoose";
 
 const studentSchema = new mongoose.Schema({
-    name: String,
+    name: {
+        type: String,
+        required: true,
+        trim: true
+    },
     rollno: {
-        type: Number
+        type: Number,
+        required: true,
+        unique: true
     },
     dept: {
         type: mongoose.Schema.Types.ObjectId,
+        required: true,
         ref: "Dept"
 
     },
-    courses: {
+    courses: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: "Course"
-    },
+    }],
     faculty: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Dept"

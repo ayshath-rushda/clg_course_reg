@@ -1,11 +1,23 @@
 import mongoose from "mongoose";
 
 const courseSchema = new mongoose.Schema({
-    name:String,
-    description:String,
-    credit:Number,
+    name:{
+        type: String,
+        required: true,
+        trim: true
+    },
+    description:{
+        type: String,
+        trim: true
+    },
+    credit:{
+        type: Number,
+        required: true,
+        min: 0
+    },
     dept:{
         type:mongoose.Schema.Types.ObjectId,
+        required: true,
         ref:"Dept"
     },
 
@@ -16,7 +28,8 @@ const courseSchema = new mongoose.Schema({
     },
     status:{
         type:String,
-        enum:["enrolled","drop"]
+        enum:["enrolled","drop"],
+        default: "enrolled"
     
     },
     duration:{
