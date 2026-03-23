@@ -1,0 +1,37 @@
+<section class="panel">
+    <h1>Colleges</h1>
+    <form class="entity-form" method="post" action="/ui/colleges">
+        <input type="text" name="name" placeholder="College name" required />
+        <input type="text" name="place" placeholder="Location" required />
+        <button type="submit">Add College</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>All Colleges</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Place</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each colleges}}
+                    <tr>
+                        <td>{{this.name}}</td>
+                        <td>{{this.place}}</td>
+                        <td class="action-row">
+                            <a class="action-link" href="/ui/colleges/{{this._id}}/edit">Edit</a>
+                            <form method="post" action="/ui/colleges/{{this._id}}/delete">
+                                <button class="danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</section>

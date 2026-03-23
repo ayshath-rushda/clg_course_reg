@@ -1,0 +1,41 @@
+<section class="panel">
+    <h1>Edit Student</h1>
+    <form class="entity-form" method="post" action="/ui/students/{{student._id}}/update">
+        <input type="text" name="name" value="{{student.name}}" required />
+        <input type="number" name="rollno" value="{{student.rollno}}" required />
+
+        <select name="dept" required>
+            {{#if departments}}
+                {{#each departments}}
+                    <option value="{{this._id}}" {{#ifEquals this._id ../student.dept}}selected{{/ifEquals}}>{{this.name}}</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No departments available</option>
+            {{/if}}
+        </select>
+
+        <select name="faculty">
+            <option value="">Select faculty department</option>
+            {{#if departments}}
+                {{#each departments}}
+                    <option value="{{this._id}}" {{#ifEquals this._id ../student.faculty}}selected{{/ifEquals}}>{{this.name}}</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No departments available</option>
+            {{/if}}
+        </select>
+
+        <select name="courses" multiple size="6">
+            {{#if courses}}
+                {{#each courses}}
+                    <option value="{{this._id}}" {{#contains ../student.courses this._id}}selected{{/contains}}>{{this.name}}</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No courses available</option>
+            {{/if}}
+        </select>
+
+        <button type="submit">Update Student</button>
+    </form>
+    <a class="back-link" href="/ui/students">Back to students</a>
+</section>

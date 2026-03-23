@@ -1,0 +1,49 @@
+<section class="panel">
+    <h1>Departments</h1>
+    <form class="entity-form" method="post" action="/ui/departments">
+        <input type="text" name="name" placeholder="Department name" required />
+        <input type="text" name="faculty" placeholder="Faculty lead" />
+        <select name="college" required>
+            <option value="">Select college</option>
+            {{#if colleges}}
+                {{#each colleges}}
+                    <option value="{{this._id}}">{{this.name}}</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No colleges available</option>
+            {{/if}}
+        </select>
+        <button type="submit">Add Department</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>All Departments</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Faculty</th>
+                    <th>College</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each departments}}
+                    <tr>
+                        <td>{{this.name}}</td>
+                        <td>{{this.faculty}}</td>
+                        <td>{{this.college.name}}</td>
+                        <td class="action-row">
+                            <a class="action-link" href="/ui/departments/{{this._id}}/edit">Edit</a>
+                            <form method="post" action="/ui/departments/{{this._id}}/delete">
+                                <button class="danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</section>

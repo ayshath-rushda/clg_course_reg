@@ -1,0 +1,9 @@
+<section class="panel">
+    <h1>Edit College</h1>
+    <form class="entity-form" method="post" action="/ui/colleges/{{college._id}}/update">
+        <input type="text" name="name" value="{{college.name}}" required />
+        <input type="text" name="place" value="{{college.place}}" required />
+        <button type="submit">Update College</button>
+    </form>
+    <a class="back-link" href="/ui/colleges">Back to colleges</a>
+</section>

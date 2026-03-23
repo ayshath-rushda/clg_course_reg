@@ -1,0 +1,18 @@
+<section class="panel">
+    <h1>Edit Department</h1>
+    <form class="entity-form" method="post" action="/ui/departments/{{department._id}}/update">
+        <input type="text" name="name" value="{{department.name}}" required />
+        <input type="text" name="faculty" value="{{department.faculty}}" />
+        <select name="college" required>
+            {{#if colleges}}
+                {{#each colleges}}
+                    <option value="{{this._id}}" {{#ifEquals this._id ../department.college}}selected{{/ifEquals}}>{{this.name}}</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No colleges available</option>
+            {{/if}}
+        </select>
+        <button type="submit">Update Department</button>
+    </form>
+    <a class="back-link" href="/ui/departments">Back to departments</a>
+</section>

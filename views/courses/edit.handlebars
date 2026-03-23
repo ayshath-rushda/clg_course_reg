@@ -1,0 +1,38 @@
+<section class="panel">
+    <h1>Edit Course</h1>
+    <form class="entity-form" method="post" action="/ui/courses/{{course._id}}/update">
+        <input type="text" name="name" value="{{course.name}}" required />
+        <input type="text" name="description" value="{{course.description}}" />
+        <input type="number" name="credit" min="0" value="{{course.credit}}" required />
+
+        <select name="dept" required>
+            {{#if departments}}
+                {{#each departments}}
+                    <option value="{{this._id}}" {{#ifEquals this._id ../course.dept}}selected{{/ifEquals}}>{{this.name}}</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No departments available</option>
+            {{/if}}
+        </select>
+
+        <select name="faculty">
+            <option value="">Select faculty department</option>
+            {{#if departments}}
+                {{#each departments}}
+                    <option value="{{this._id}}" {{#ifEquals this._id ../course.faculty}}selected{{/ifEquals}}>{{this.name}}</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No departments available</option>
+            {{/if}}
+        </select>
+
+        <select name="status">
+            <option value="enrolled" {{#ifEquals course.status "enrolled"}}selected{{/ifEquals}}>enrolled</option>
+            <option value="drop" {{#ifEquals course.status "drop"}}selected{{/ifEquals}}>drop</option>
+        </select>
+
+        <input type="date" name="duration" value="{{formatDate course.duration}}" />
+        <button type="submit">Update Course</button>
+    </form>
+    <a class="back-link" href="/ui/courses">Back to courses</a>
+</section>

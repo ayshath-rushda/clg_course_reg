@@ -1,0 +1,67 @@
+<section class="panel">
+    <h1>Courses</h1>
+    <form class="entity-form" method="post" action="/ui/courses">
+        <input type="text" name="name" placeholder="Course name" required />
+        <input type="text" name="description" placeholder="Description" />
+        <input type="number" name="credit" min="0" placeholder="Credits" required />
+        <select name="dept" required>
+            <option value="">Select department</option>
+            {{#if departments}}
+                {{#each departments}}
+                    <option value="{{this._id}}">{{this.name}}</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No departments available</option>
+            {{/if}}
+        </select>
+        <select name="faculty">
+            <option value="">Select faculty department</option>
+            {{#if departments}}
+                {{#each departments}}
+                    <option value="{{this._id}}">{{this.name}}</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No departments available</option>
+            {{/if}}
+        </select>
+        <select name="status">
+            <option value="enrolled">enrolled</option>
+            <option value="drop">drop</option>
+        </select>
+        <input type="date" name="duration" />
+        <button type="submit">Add Course</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>All Courses</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Dept</th>
+                    <th>Credits</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each courses}}
+                    <tr>
+                        <td>{{this.name}}</td>
+                        <td>{{this.dept.name}}</td>
+                        <td>{{this.credit}}</td>
+                        <td>{{this.status}}</td>
+                        <td class="action-row">
+                            <a class="action-link" href="/ui/courses/{{this._id}}/edit">Edit</a>
+                            <form method="post" action="/ui/courses/{{this._id}}/delete">
+                                <button class="danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</section>
