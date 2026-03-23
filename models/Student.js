@@ -7,12 +7,12 @@ const studentSchema = new mongoose.Schema({
     },
     dept: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "College"
+        ref: "Dept"
 
     },
     courses: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "Dept"
+        ref: "Course"
     },
     faculty: {
         type: mongoose.Schema.Types.ObjectId,

@@ -1,10 +1,15 @@
 import mongoose from "mongoose";
 
 const courseSchema = new mongoose.Schema({
-    courses:{
+    name:String,
+    description:String,
+    credit:Number,
+    dept:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"Dept"
     },
+
+    
     faculty:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"Dept"

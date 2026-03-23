@@ -1,13 +1,16 @@
 import mongoose from "mongoose";
 
 const deptSchema = new mongoose.Schema({
-   dept :{
-    type: mongoose.Schema.Types.ObjectId,
-    ref:"College"
-   },
-   courses:String,
-   faculty:String,
-},{timestamps:true});
+    name: {
+        type: String
+    },
+
+    faculty: String,
+    college:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"College"
+    }
+}, { timestamps: true });
 
 const Dept = mongoose.model("Dept", deptSchema)
 export {
