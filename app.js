@@ -5,6 +5,7 @@ import { collegeRouter } from './router/collegeRouter.js';
 import { deptRouter } from './router/deptRouter.js';
 import { courseRouter } from './router/courseRouter.js';
 import { studentRouter } from './router/studentRouter.js';
+import { enrollmentRouter } from './router/enrollmentRouter.js';
 import { webRouter } from './router/webRouter.js';
 
 
@@ -44,6 +45,7 @@ app.use('/colleges', collegeRouter);
 app.use('/departments', deptRouter);
 app.use('/courses', courseRouter);
 app.use('/students', studentRouter);
+app.use('/enrollments', enrollmentRouter);
 
 
 

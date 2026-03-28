@@ -3,16 +3,18 @@ import { College } from "../models/College.js";
 import { Dept } from "../models/Dept.js";
 import { Course } from "../models/Course.js";
 import { Student } from "../models/Student.js";
+import { Enrollment } from "../models/Enrollment.js";
 
 const router = express.Router();
 
 router.get("/", async (req, res) => {
     try {
-        const [collegeCount, departmentCount, courseCount, studentCount] = await Promise.all([
+        const [collegeCount, departmentCount, courseCount, studentCount, enrollmentCount] = await Promise.all([
             College.countDocuments(),
             Dept.countDocuments(),
             Course.countDocuments(),
             Student.countDocuments(),
+            Enrollment.countDocuments(),
         ]);
 
         res.render("home", {
@@ -22,6 +24,7 @@ router.get("/", async (req, res) => {
                 departmentCount,
                 courseCount,
                 studentCount,
+                enrollmentCount,
             },
             message: req.query.message,
             error: req.query.error,
@@ -34,6 +37,7 @@ router.get("/", async (req, res) => {
                 departmentCount: 0,
                 courseCount: 0,
                 studentCount: 0,
+                enrollmentCount: 0,
             },
             error: error.message,
         });
@@ -184,15 +188,17 @@ router.post("/ui/departments/:id/delete", async (req, res) => {
 
 router.get("/ui/courses", async (req, res) => {
     try {
-        const [courses, departments] = await Promise.all([
-            Course.find().populate("dept").populate("faculty").sort({ createdAt: -1 }).lean(),
+        const [courses, departments, facultyOptions] = await Promise.all([
+            Course.find().populate("dept").sort({ createdAt: -1 }).lean(),
             Dept.find().sort({ name: 1 }).lean(),
+            Dept.distinct("faculty", { faculty: { $nin: [null, ""] } }),
         ]);
 
         res.render("courses/index", {
             title: "Courses",
             courses,
             departments,
+            facultyOptions: facultyOptions.sort((a, b) => a.localeCompare(b)),
             message: req.query.message,
             error: req.query.error,
         });
@@ -201,6 +207,7 @@ router.get("/ui/courses", async (req, res) => {
             title: "Courses",
             courses: [],
             departments: [],
+            facultyOptions: [],
             error: error.message,
         });
     }
@@ -217,9 +224,10 @@ router.post("/ui/courses", async (req, res) => {
 
 router.get("/ui/courses/:id/edit", async (req, res) => {
     try {
-        const [course, departments] = await Promise.all([
+        const [course, departments, facultyOptions] = await Promise.all([
             Course.findById(req.params.id).lean(),
             Dept.find().sort({ name: 1 }).lean(),
+            Dept.distinct("faculty", { faculty: { $nin: [null, ""] } }),
         ]);
 
         if (!course) {
@@ -230,6 +238,7 @@ router.get("/ui/courses/:id/edit", async (req, res) => {
             title: "Edit Course",
             course,
             departments,
+            facultyOptions: facultyOptions.sort((a, b) => a.localeCompare(b)),
             message: req.query.message,
             error: req.query.error,
         });
@@ -347,6 +356,88 @@ router.post("/ui/students/:id/delete", async (req, res) => {
         res.redirect("/ui/students?message=Student deleted");
     } catch (error) {
         res.redirect(`/ui/students?error=${encodeURIComponent(error.message)}`);
+    }
+});
+
+router.get("/ui/enrollments", async (req, res) => {
+    try {
+        const [enrollments, students, courses] = await Promise.all([
+            Enrollment.find().populate("student").populate("course").sort({ createdAt: -1 }).lean(),
+            Student.find().sort({ name: 1 }).lean(),
+            Course.find().sort({ name: 1 }).lean(),
+        ]);
+
+        res.render("enrollments/index", {
+            title: "Enrollments",
+            enrollments,
+            students,
+            courses,
+            message: req.query.message,
+            error: req.query.error,
+        });
+    } catch (error) {
+        res.status(500).render("enrollments/index", {
+            title: "Enrollments",
+            enrollments: [],
+            students: [],
+            courses: [],
+            error: error.message,
+        });
+    }
+});
+
+router.post("/ui/enrollments", async (req, res) => {
+    try {
+        await Enrollment.create(req.body);
+        res.redirect("/ui/enrollments?message=Enrollment created");
+    } catch (error) {
+        res.redirect(`/ui/enrollments?error=${encodeURIComponent(error.message)}`);
+    }
+});
+
+router.get("/ui/enrollments/:id/edit", async (req, res) => {
+    try {
+        const [enrollment, students, courses] = await Promise.all([
+            Enrollment.findById(req.params.id).lean(),
+            Student.find().sort({ name: 1 }).lean(),
+            Course.find().sort({ name: 1 }).lean(),
+        ]);
+
+        if (!enrollment) {
+            return res.redirect("/ui/enrollments?error=Enrollment not found");
+        }
+
+        res.render("enrollments/edit", {
+            title: "Edit Enrollment",
+            enrollment,
+            students,
+            courses,
+            message: req.query.message,
+            error: req.query.error,
+        });
+    } catch (error) {
+        res.redirect(`/ui/enrollments?error=${encodeURIComponent(error.message)}`);
+    }
+});
+
+router.post("/ui/enrollments/:id/update", async (req, res) => {
+    try {
+        await Enrollment.findByIdAndUpdate(req.params.id, req.body, {
+            runValidators: true,
+            new: true,
+        });
+        res.redirect("/ui/enrollments?message=Enrollment updated");
+    } catch (error) {
+        res.redirect(`/ui/enrollments/${req.params.id}/edit?error=${encodeURIComponent(error.message)}`);
+    }
+});
+
+router.post("/ui/enrollments/:id/delete", async (req, res) => {
+    try {
+        await Enrollment.findByIdAndDelete(req.params.id);
+        res.redirect("/ui/enrollments?message=Enrollment deleted");
+    } catch (error) {
+        res.redirect(`/ui/enrollments?error=${encodeURIComponent(error.message)}`);
     }
 });
 

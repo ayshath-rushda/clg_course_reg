@@ -23,14 +23,8 @@ const courseSchema = new mongoose.Schema({
 
     
     faculty:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"Dept"
-    },
-    status:{
         type:String,
-        enum:["enrolled","drop"],
-        default: "enrolled"
-    
+        trim: true
     },
     duration:{
         type:Date,

@@ -5,7 +5,7 @@ const router = express.Router();
 
 router.get("/", async (req, res) => {
     try {
-        const courses = await Course.find().populate("dept").populate("faculty");
+        const courses = await Course.find().populate("dept");
         res.json(courses);
     } catch (error) {
         res.status(500).json({ message: error.message });
@@ -14,7 +14,7 @@ router.get("/", async (req, res) => {
 
 router.get("/:id", async (req, res) => {
     try {
-        const course = await Course.findById(req.params.id).populate("dept").populate("faculty");
+        const course = await Course.findById(req.params.id).populate("dept");
         if (!course) {
             return res.status(404).json({ message: "Course not found" });
         }

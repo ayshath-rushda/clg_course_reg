@@ -1,0 +1,37 @@
+<section class="panel">
+    <h1>Edit Enrollment</h1>
+    <form class="entity-form" method="post" action="/ui/enrollments/{{enrollment._id}}/update">
+        <select name="student" required>
+            {{#if students}}
+                {{#each students}}
+                    <option value="{{this._id}}" {{#ifEquals this._id ../enrollment.student}}selected{{/ifEquals}}>{{this.name}} ({{this.rollno}})</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No students available</option>
+            {{/if}}
+        </select>
+
+        <select name="course" required>
+            {{#if courses}}
+                {{#each courses}}
+                    <option value="{{this._id}}" {{#ifEquals this._id ../enrollment.course}}selected{{/ifEquals}}>{{this.name}}</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No courses available</option>
+            {{/if}}
+        </select>
+
+        <input type="text" name="semester" value="{{enrollment.semester}}" required />
+
+        <select name="status">
+            <option value="active" {{#ifEquals enrollment.status "active"}}selected{{/ifEquals}}>active</option>
+            <option value="completed" {{#ifEquals enrollment.status "completed"}}selected{{/ifEquals}}>completed</option>
+            <option value="dropped" {{#ifEquals enrollment.status "dropped"}}selected{{/ifEquals}}>dropped</option>
+        </select>
+
+        <input type="text" name="grade" value="{{enrollment.grade}}" />
+
+        <button type="submit">Update Enrollment</button>
+    </form>
+    <a class="back-link" href="/ui/enrollments">Back to enrollments</a>
+</section>

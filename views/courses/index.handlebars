@@ -15,18 +15,14 @@
             {{/if}}
         </select>
         <select name="faculty">
-            <option value="">Select faculty department</option>
-            {{#if departments}}
-                {{#each departments}}
-                    <option value="{{this._id}}">{{this.name}}</option>
+            <option value="">Select faculty</option>
+            {{#if facultyOptions}}
+                {{#each facultyOptions}}
+                    <option value="{{this}}">{{this}}</option>
                 {{/each}}
             {{else}}
-                <option value="" disabled>No departments available</option>
+                <option value="" disabled>No faculty available</option>
             {{/if}}
-        </select>
-        <select name="status">
-            <option value="enrolled">enrolled</option>
-            <option value="drop">drop</option>
         </select>
         <input type="date" name="duration" />
         <button type="submit">Add Course</button>
@@ -42,7 +38,6 @@
                     <th>Name</th>
                     <th>Dept</th>
                     <th>Credits</th>
-                    <th>Status</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -52,7 +47,6 @@
                         <td>{{this.name}}</td>
                         <td>{{this.dept.name}}</td>
                         <td>{{this.credit}}</td>
-                        <td>{{this.status}}</td>
                         <td class="action-row">
                             <a class="action-link" href="/ui/courses/{{this._id}}/edit">Edit</a>
                             <form method="post" action="/ui/courses/{{this._id}}/delete">

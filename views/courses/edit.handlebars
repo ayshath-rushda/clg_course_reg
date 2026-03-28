@@ -16,19 +16,14 @@
         </select>
 
         <select name="faculty">
-            <option value="">Select faculty department</option>
-            {{#if departments}}
-                {{#each departments}}
-                    <option value="{{this._id}}" {{#ifEquals this._id ../course.faculty}}selected{{/ifEquals}}>{{this.name}}</option>
+            <option value="">Select faculty</option>
+            {{#if facultyOptions}}
+                {{#each facultyOptions}}
+                    <option value="{{this}}" {{#ifEquals this ../course.faculty}}selected{{/ifEquals}}>{{this}}</option>
                 {{/each}}
             {{else}}
-                <option value="" disabled>No departments available</option>
+                <option value="" disabled>No faculty available</option>
             {{/if}}
-        </select>
-
-        <select name="status">
-            <option value="enrolled" {{#ifEquals course.status "enrolled"}}selected{{/ifEquals}}>enrolled</option>
-            <option value="drop" {{#ifEquals course.status "drop"}}selected{{/ifEquals}}>drop</option>
         </select>
 
         <input type="date" name="duration" value="{{formatDate course.duration}}" />

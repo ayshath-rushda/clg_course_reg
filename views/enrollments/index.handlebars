@@ -1,0 +1,73 @@
+<section class="panel">
+    <h1>Enrollments</h1>
+    <form class="entity-form" method="post" action="/ui/enrollments">
+        <select name="student" required>
+            <option value="">Select student</option>
+            {{#if students}}
+                {{#each students}}
+                    <option value="{{this._id}}">{{this.name}} ({{this.rollno}})</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No students available</option>
+            {{/if}}
+        </select>
+
+        <select name="course" required>
+            <option value="">Select course</option>
+            {{#if courses}}
+                {{#each courses}}
+                    <option value="{{this._id}}">{{this.name}}</option>
+                {{/each}}
+            {{else}}
+                <option value="" disabled>No courses available</option>
+            {{/if}}
+        </select>
+
+        <input type="text" name="semester" placeholder="Semester (e.g., Fall 2026)" required />
+
+        <select name="status">
+            <option value="active">active</option>
+            <option value="completed">completed</option>
+            <option value="dropped">dropped</option>
+        </select>
+
+        <input type="text" name="grade" placeholder="Grade (optional)" />
+
+        <button type="submit">Add Enrollment</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>All Enrollments</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Semester</th>
+                    <th>Status</th>
+                    <th>Grade</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each enrollments}}
+                    <tr>
+                        <td>{{this.student.name}}</td>
+                        <td>{{this.course.name}}</td>
+                        <td>{{this.semester}}</td>
+                        <td>{{this.status}}</td>
+                        <td>{{this.grade}}</td>
+                        <td class="action-row">
+                            <a class="action-link" href="/ui/enrollments/{{this._id}}/edit">Edit</a>
+                            <form method="post" action="/ui/enrollments/{{this._id}}/delete">
+                                <button class="danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</section>
